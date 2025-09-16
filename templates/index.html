@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>House Price Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2> House Price Prediction</h2>
+    <form action="/predict" method="POST">
+      <label>Location:</label>
+      <select name="location" required>
+        {% for loc in locations %}
+          <option value="{{ loc }}">{{ loc }}</option>
+        {% endfor %}
+      </select>
+
+      <label>Square Feet:</label>
+      <input type="number" step="any" name="sqft" required>
+
+      <label>BHK:</label>
+      <input type="number" name="bhk" required>
+
+      <label>Bathrooms:</label>
+      <input type="number" name="bath" required>
+
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction_text %}
+      <div class="result">
+        <p>{{ prediction_text }}</p>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
